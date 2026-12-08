@@ -2,7 +2,7 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
-import pino from 'pino-http';
+
 import { connectMongoDB } from './db/connectMongoDB.js';
 
 import { errorHandler } from './middleware/errorHandler.js';
