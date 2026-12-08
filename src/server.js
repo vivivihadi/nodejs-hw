@@ -5,8 +5,8 @@ import 'dotenv/config';
 import pino from 'pino-http';
 import { connectMongoDB } from './db/connectMongoDB.js';
 
-import { errorHandler } from './middlewares/errorHandler.js';
-import {notFoundHandler} from './middlewares/notFoundHandler.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import {notFoundHandler} from './middleware/notFoundHandler.js';
 import notesRoutes from './routes/notesRoutes.js';
 
 
