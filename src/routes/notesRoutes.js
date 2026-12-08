@@ -1,14 +1,14 @@
 import { Router } from 'express';
 
-import { getNotes, 
-getNoteById, 
-createNote, updateNote, 
+import { getAllNotes,
+getNoteById,
+createNote, updateNote,
 deleteNote
  } from '../controllers/notesController.js';
 
 const router = Router();
 //GET /notes
-router.get('/notes', getNotes);
+router.get('/notes', getAllNotes);
 //GET /notes/:noteId
 router.get('/notes/:noteId', getNoteById);
 

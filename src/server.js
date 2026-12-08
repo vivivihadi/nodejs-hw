@@ -3,7 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 
-import helmet from 'helmet';
+import { logger } from './middleware/logger.js';
 import { connectMongoDB } from './db/connectMongoDB.js';
 
 import { errorHandler } from './middleware/errorHandler.js';
@@ -16,11 +16,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 
-
+app.use(logger);
 app.use(cors({ origin: '*' }));
 
   //додає хедери безпеки
-app.use(helmet());
+
 //req.body
 app.use(express.json());
 
@@ -35,9 +35,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/test-error', () => {
-  throw new Error('Simulated server error');
-});
+
 
 //були маршрути
 
