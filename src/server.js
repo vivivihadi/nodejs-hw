@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 
+import helmet from 'helmet';
 import { connectMongoDB } from './db/connectMongoDB.js';
 
 import { errorHandler } from './middleware/errorHandler.js';
@@ -10,10 +11,9 @@ import {notFoundHandler} from './middleware/notFoundHandler.js';
 import notesRoutes from './routes/notesRoutes.js';
 
 
-const spec = JSON.parse(
-  await readFile(new URL('../docs/openapi.json', import.meta.url), 'utf-8'),
-);
+
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 
 
@@ -38,7 +38,7 @@ app.use((req, res, next) => {
 app.get('/test-error', () => {
   throw new Error('Simulated server error');
 });
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(spec));
+
 //були маршрути
 
 app.use(notesRoutes);
