@@ -2,7 +2,7 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
-
+import {errors} from 'celebrate';
 import { logger } from './middleware/logger.js';
 import { connectMongoDB } from './db/connectMongoDB.js';
 
@@ -43,7 +43,9 @@ app.use(notesRoutes);
 
 app.use(notFoundHandler);
 
-app.use(errorHandler);
+app.use(errors()); // Celebrate error handler
+
+app.use(errorHandler); // Custom error handler
 
 
 await connectMongoDB();
