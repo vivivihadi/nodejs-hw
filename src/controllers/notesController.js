@@ -9,9 +9,14 @@ export const getAllNotes = async (req, res) => {
   if (tag) {
     notesQuery.where("tag").equals(tag);
   }
-  if (search) {
-    notesQuery.where({ $text: { $search: search } });
-  }
+ if (search) {
+notesQuery.find({
+$or: [
+{ title: { $regex: search, $options: "i" } },
+{ content: { $regex: search, $options: "i" } },
+],
+});
+}
   const [totalNotes, notes] = await Promise.all([
     notesQuery.clone().countDocuments(),
     notesQuery.skip(skip).limit(perPage),
@@ -58,8 +63,8 @@ export const updateNote = async (req, res) => {
   const note = await Note.findOneAndUpdate(
     { _id: noteId },
     req.body,
-    { new: true },
-  );
+    { returnDocument: "after" },
+);
 
   if (!note) {
     throw createHttpError(404, 'Note not found');
