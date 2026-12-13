@@ -12,7 +12,7 @@ export const updateUserAvatar = async (req, res, next) => {
   );
 
   const user = await User.findByIdAndUpdate(
-    { _id: req.user._id },
+    req.user._id,
     { avatar: result.secure_url },
     { returnDocument: 'after' },
   );
