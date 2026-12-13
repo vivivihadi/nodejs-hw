@@ -1,34 +1,37 @@
-import crypto from 'node:crypto';
+import crypto from 'crypto';
+import { FIFTEEN_MINUTES, ONE_DAY } from '../constants/time.js';
 import { Session } from '../models/session.js';
 
 export const createSession = async (userId) => {
-   return Session.create({
-       userId,
-       accessToken: crypto.randomUUID(),
-       refreshToken: crypto.randomUUID(),
-       accessTokenValidUntil: new Date(Date.now() + 15 * 60 * 1000), // 15 minutes
-       refreshTokenValidUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
-     });
-    };
+  const accessToken = crypto.randomBytes(30).toString('base64');
+  const refreshToken = crypto.randomBytes(30).toString('base64');
 
+  return Session.create({
+    userId,
+    accessToken,
+    refreshToken,
+    accessTokenValidUntil: new Date(Date.now() + FIFTEEN_MINUTES),
+    refreshTokenValidUntil: new Date(Date.now() + ONE_DAY),
+  });
+};
 
-    export const setSessionCookies = (res, Session) => {
-      const baseOptions = {
-        httpOnly: true,
-        secure: true,
-        sameSite: 'none',
-      };
-
-      res.cookie('accessToken', Session.accessToken, {
-        ...baseOptions,
-        maxAge: 15 * 60 * 1000, // 15 minutes
-      });
-      res.cookie('refreshToken', Session.refreshToken, {
-        ...baseOptions,
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-      });
-      res.cookie('sessionId', Session._id, {
-        ...baseOptions,
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-      });
-    };
+export const setSessionCookies = (res, session) => {
+  res.cookie('accessToken', session.accessToken, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'none',
+    maxAge: FIFTEEN_MINUTES,
+  });
+  res.cookie('refreshToken', session.refreshToken, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'none',
+    maxAge: ONE_DAY,
+  });
+  res.cookie('sessionId', session._id, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'none',
+    maxAge: ONE_DAY,
+  });
+};
