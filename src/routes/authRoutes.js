@@ -7,6 +7,6 @@ const router = Router();
 
 router.post("/auth/register", celebrate(registerUserSchema), registerUser);
 router.post("/auth/login", celebrate(loginUserSchema), loginUser);
-router.post("/auth/logout", celebrate(), logoutUser);
-router.get("/auth/refresh", celebrate(), refreshSession);
+router.post("/auth/logout", logoutUser);
+router.get("/auth/refresh", refreshSession);
 export default router;
