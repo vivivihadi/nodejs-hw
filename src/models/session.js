@@ -23,22 +23,8 @@ const sessionSchema = new Schema(
       type: Date,
       required: true,
     },
-    username: {
-      type: String,
-      trim: true,
+    
 
-    },
-    email: {
-      type: String,
-      required: true,
-      trim: true,
-      unique: true,
-    },
-    password: {
-      type: String,
-      required: true,
-
-    },
 
   },
   {

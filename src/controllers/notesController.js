@@ -32,7 +32,7 @@ notesQuery.or([
 
 export const getNoteById = async (req, res) => {
   const { noteId } = req.params;
-  const note = await Note.findById({
+  const note = await Note.findOne({
     _id: noteId,
     userId: req.user._id,
   });
@@ -63,7 +63,9 @@ export const deleteNote = async (req, res) => {
 export const updateNote = async (req, res) => {
   const { noteId } = req.params;
   const note = await Note.findOneAndUpdate(
-    { _id: noteId },
+    { _id: noteId,
+      userId: req.user._id,
+     },
     req.body,
     { returnDocument: "after" },
 );

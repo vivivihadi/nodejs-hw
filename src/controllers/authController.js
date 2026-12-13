@@ -58,7 +58,7 @@ res.clearCookie('sessionId');
 res.status(204).send();
 };
 
-export const refreshSession = async (req, res) => {
+export const refreshUserSession = async (req, res) => {
 const { refreshToken, sessionId } = req.cookies;
 if (!refreshToken || !sessionId) {
   throw createHttpError(401, 'Bad session');
