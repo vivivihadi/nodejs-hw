@@ -16,7 +16,7 @@ export const registerUser = async (req, res) => {
 
 
   const hashedPassword = await bcrypt.hash(password, 10);
-  const newUser = new User.create({
+  const newUser = await User.create({
     email,
     password: hashedPassword,
   });
@@ -47,7 +47,7 @@ res.status(200).json(user);
 };
 export const logoutUser = async (req, res) => {
 const { sessionId } = req.cookies;
-if (!sessionId) {
+if (sessionId) {
 
 await Session.deleteOne({ _id: sessionId });
 }
@@ -71,7 +71,7 @@ if (!session) {
 
 const isTokenExpired = new Date() > session.refreshTokenValidUntil;
 if (isTokenExpired) {
-  await Session.deleteOne();
+  await Session.deleteOne({ _id: sessionId });
   res.clearCookie('accessToken');
   res.clearCookie('refreshToken');
   res.clearCookie('sessionId');

@@ -5,8 +5,8 @@ import { registerUserSchema, loginUserSchema } from '../validations/authValidati
 
 const router = Router();
 
-router.post("/auth/register", celebrate(), registerUserSchema, registerUser);
-router.post("/auth/login", celebrate(), loginUserSchema, loginUser);
+router.post("/auth/register", celebrate(registerUserSchema), registerUser);
+router.post("/auth/login", celebrate(loginUserSchema), loginUser);
 router.post("/auth/logout", celebrate(), logoutUser);
 router.get("/auth/refresh", celebrate(), refreshUser);
 export default router;
