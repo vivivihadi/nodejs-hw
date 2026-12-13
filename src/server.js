@@ -5,11 +5,11 @@ import 'dotenv/config';
 import {errors} from 'celebrate';
 import { logger } from './middleware/logger.js';
 import { connectMongoDB } from './db/connectMongoDB.js';
-
+import cookieParser from 'cookie-parser';
 import { errorHandler } from './middleware/errorHandler.js';
 import {notFoundHandler} from './middleware/notFoundHandler.js';
 import notesRoutes from './routes/notesRoutes.js';
-
+import authRoutes from './routes/authRoutes.js';
 
 
 const app = express();
@@ -23,7 +23,8 @@ app.use(cors({ origin: '*' }));
 
 //req.body
 app.use(express.json());
-
+//add cookie parser middleware
+app.use(cookieParser());
 
 app.use((req, res, next) => {
   console.log("Request: ", req.method, req.url);
@@ -38,7 +39,7 @@ app.use((req, res, next) => {
 
 
 //були маршрути
-
+app.use(authRoutes);
 app.use(notesRoutes);
 
 app.use(notFoundHandler);
