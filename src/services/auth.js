@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { Session } from '../models/session.js';
-import { FIFTEEN_MINUTES, SEVEN_DAYS } from '../constants/time.js';
+import { FIFTEEN_MINUTES, ONE_DAY } from '../constants/time.js';
 
 export const createSession = async (userId) => {
    return Session.create({
@@ -8,7 +8,7 @@ export const createSession = async (userId) => {
        accessToken: crypto.randomUUID(),
        refreshToken: crypto.randomUUID(),
        accessTokenValidUntil: new Date(Date.now() + FIFTEEN_MINUTES),
-       refreshTokenValidUntil: new Date(Date.now() + SEVEN_DAYS),
+       refreshTokenValidUntil: new Date(Date.now() + ONE_DAY),
      });
     };
 
@@ -26,10 +26,10 @@ export const createSession = async (userId) => {
       });
       res.cookie('refreshToken', session.refreshToken, {
         ...baseOptions,
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+        maxAge: 1 * 24 * 60 * 60 * 1000, // 1 day
       });
       res.cookie('sessionId', session._id, {
         ...baseOptions,
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+        maxAge: 1 * 24 * 60 * 60 * 1000, // 1 day
       });
     };
