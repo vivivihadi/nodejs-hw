@@ -1,4 +1,4 @@
-import { Readable } from 'node:stream';
+
 import { v2 as cloudinary } from 'cloudinary';
 
 cloudinary.config({
@@ -8,18 +8,18 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-export async function saveFileToCloudinary(buffer) {
+export async function saveFileToCloudinary(buffer, userId) {
   return new Promise((resolve, reject) => {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
         folder: 'avatars',
+        public_id: userId.toString(), // Use the user ID as the public ID for the image
         resource_type: 'image',
-        use_filename: false,
-        unique_filename: true,
+        overwrite: true, // Overwrite the existing image if it exists
       },
       (err, result) => (err ? reject(err) : resolve(result)),
     );
 
-    Readable.from(buffer).pipe(uploadStream);
+   uploadStream.end(buffer);
   });
 }
